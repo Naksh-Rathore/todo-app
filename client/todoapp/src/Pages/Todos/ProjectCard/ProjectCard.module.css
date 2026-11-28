@@ -18,6 +18,23 @@
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
 
+.removing {
+    animation: fadeOut 0.35s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
 .scrollArea {
     flex: 1;
     min-height: 0;
@@ -36,10 +53,35 @@
 }
 
 .titleSection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 16px 20px;
     border-top: 1px solid rgba(0, 0, 0, 0.08);
     background: hsl(39, 100%, 56%);
     color: whitesmoke;
+}
+
+.titleText {
+    flex: 1;
+    min-width: 0; /* lets the name's ellipsis work inside flex */
+}
+
+.deleteBtn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: 0.25s ease;
+    padding: 10px;
+}
+
+.deleteBtn:hover {
+    background-color: hsl(39, 100%, 45%);
 }
 
 .name {
