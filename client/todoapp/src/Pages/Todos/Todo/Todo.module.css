@@ -5,3 +5,78 @@
     color: white;
     transition: 0.25s ease;
 }
+
+.text {
+    flex: 1;
+    min-width: 0;
+}
+
+.deleteBtn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: 0.25s ease;
+    padding: 10px;
+}
+
+.removing {
+    overflow: hidden;
+    animation: fadeOut 0.35s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+        max-height: 100px; /* set this a bit above your normal todo height */
+    }
+
+    60% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.95);
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}
+
+.removing {
+    overflow: hidden;
+    animation: fadeOut 0.35s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+        max-height: 100px; /* set this a bit above your normal todo height */
+    }
+
+    60% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.95);
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}

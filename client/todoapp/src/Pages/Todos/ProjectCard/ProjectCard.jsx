@@ -40,7 +40,7 @@ export default function ProjectCard({ id, name, dateCreated, todos }) {
         <article className={`${styles.card} ${isRemoving ? styles.removing : ""}`} onAnimationEnd={handleAnimationEnd}>
             <div className={styles.scrollArea}>
                 {todos.map(todo => (
-                    <Todo key={todo.id} text={todo.name} priority={todo.priority} isDone={todo.is_done} />
+                    <Todo key={todo.id} id={todo.id} text={todo.name} priority={todo.priority} isDone={todo.is_done} />
                 ))}
             </div>
 

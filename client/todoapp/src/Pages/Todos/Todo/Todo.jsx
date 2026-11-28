@@ -1,10 +1,13 @@
 import styles from "./Todo.module.css";
 
+import axios from "axios";
 import { useState } from "react";
 
-export default function Todo({ text, priority = 1, isDone = false }) {
+export default function Todo({ id, text, priority = 1, isDone = false }) {
     const [isDoneState, setIsDoneState] = useState(isDone);
     const [priorityState, setPriorityState] = useState(priority);
+    const [isRemoving, setIsRemoving] = useState(false);
+    const [isVisible, setIsVisible] = useState(true);
 
     const cyclePriority = () => {
         setPriorityState(p => (p % priorityColours.length) + 1);
@@ -16,10 +19,37 @@ export default function Todo({ text, priority = 1, isDone = false }) {
         "#cc0000a6", // 3: High
     ];
 
+    const deleteTodo = async (e) => {
+        e.stopPropagation(); // So it doesn't also cycle the priority
+
+        try {
+            const response = await axios.delete("http://localhost:8000/api/todos/todos/" + String(id) + "/");
+            setIsRemoving(true);
+        }
+
+        catch (error) {
+            if (error.response) {
+                console.error('Server responded with error:', error.response.status);
+            }
+        }
+    };
+
+    const handleAnimationEnd = (e) => {
+        if (isRemoving && e.target === e.currentTarget) {
+            setIsVisible(false);
+        }
+    };
+
+    if (!isVisible) {
+        return null;
+    }
+
     return (
-        <div className={styles.container} style={{ background: priorityColours[priorityState - 1] }} onClick={cyclePriority}>
+        <div className={`${styles.container} ${isRemoving ? styles.removing : ""}`} style={{ background: priorityColours[priorityState - 1] }} onClick={cyclePriority} onAnimationEnd={handleAnimationEnd}>
             <input type="checkbox" name="isDone" checked={isDoneState} onChange={e => setIsDoneState(e.target.checked)} onClick={e => e.stopPropagation()}/>
             {text}
+
+            <button className={styles.deleteBtn} onClick={deleteTodo}>🗑️</button>
         </div>
     );
 }

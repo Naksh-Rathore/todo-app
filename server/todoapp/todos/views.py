@@ -21,8 +21,8 @@ class ProjectDeleteView(APIView):
 class TodoCreateView(APIView):
     permission_classes = [IsAuthenticated]
 
-    def post(self, request, project_id):
-        project = get_object_or_404(Project, pk=project_id, user=request.user)
+    def post(self, request):
+        project = get_object_or_404(Project, user=request.user)
         serializer = TodoSerializer(data=request.data)
 
         serializer.is_valid(raise_exception=True)
@@ -34,9 +34,9 @@ class TodoCreateView(APIView):
 class TodoDeleteView(APIView):
     permission_classes = [IsAuthenticated]
 
-    def delete(self, request, project_id, todo_id):
+    def delete(self, request, todo_id):
         # Todo ownership goes through its project
-        todo = get_object_or_404(Todo, pk=todo_id, project_id=project_id, project__user=request.user)
+        todo = get_object_or_404(Todo, pk=todo_id, project__user=request.user)
         todo.delete()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
