@@ -11,6 +11,8 @@ export default function Todo({ id, text, priority = 1, isDone = false }) {
     const [canCyclePriority, setCanCyclePriority] = useState(true);
     const [priorityState, setPriorityState] = useState(priority);
 
+    const [canToggleIsDone, setCanToggleIsDone] = useState(true);
+
     const cyclePriority = async () => {
         if (!canCyclePriority) return;
 
@@ -31,7 +33,9 @@ export default function Todo({ id, text, priority = 1, isDone = false }) {
 
             if (error.response) {
                 console.error("Server responded with error:", error.response.status, error.response.data);
-            } else {
+            } 
+            
+            else {
                 console.error("Request failed:", error.message);
             }
         } 
@@ -62,6 +66,39 @@ export default function Todo({ id, text, priority = 1, isDone = false }) {
         }
     };
 
+    const updateIsDoneState = async e => {
+        if (!canToggleIsDone)
+            return;
+
+        const next = e.target.checked;
+        const previous = !next;
+
+        setIsDoneState(next);
+        setCanToggleIsDone(false);
+
+        try {
+            await axios.patch(`http://localhost:8000/api/todos/todos/${id}/`, {
+                is_done: next,
+            });
+        }
+
+        catch (error) {
+            setIsDoneState(previous);
+
+            if (error.response) {
+                console.error("Server responded with error:", error.response.status, error.response.data);
+            } 
+            
+            else {
+                console.error("Request failed:", error.message);
+            }
+        }
+
+        finally {
+            setCanToggleIsDone(true);
+        }
+    };
+
     const handleAnimationEnd = (e) => {
         if (isRemoving && e.target === e.currentTarget) {
             setIsVisible(false);
@@ -75,7 +112,7 @@ export default function Todo({ id, text, priority = 1, isDone = false }) {
     return (
         <div className={`${styles.container} ${isRemoving ? styles.removing : ""}`} style={{ background: priorityColours[priorityState - 1] }} onClick={cyclePriority} onAnimationEnd={handleAnimationEnd}>
             <button className={styles.deleteBtn} onClick={deleteTodo}>🗑️</button>
-            <input type="checkbox" name="isDone" checked={isDoneState} onChange={e => setIsDoneState(e.target.checked)} onClick={e => e.stopPropagation()}/>
+            <input type="checkbox" name="isDone" checked={isDoneState} onChange={updateIsDoneState} onClick={e => e.stopPropagation()}/>
             {text}
         </div>
     );
