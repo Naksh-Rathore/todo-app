@@ -12,8 +12,33 @@ export default function Todo({ id, text, priority = 1, isDone = false }) {
     const [priorityState, setPriorityState] = useState(priority);
 
     const cyclePriority = async () => {
-        if (canCyclePriority)
-            setPriorityState(p => (p % priorityColours.length) + 1);
+        if (!canCyclePriority) return;
+
+        const previous = priorityState;
+        const next = (previous % priorityColours.length) + 1;
+
+        setPriorityState(next);
+        setCanCyclePriority(false);
+
+        try {
+            await axios.patch(`http://localhost:8000/api/todos/todos/${id}/`, {
+                priority: next,
+            });
+        } 
+        
+        catch (error) {
+            setPriorityState(previous);
+
+            if (error.response) {
+                console.error("Server responded with error:", error.response.status, error.response.data);
+            } else {
+                console.error("Request failed:", error.message);
+            }
+        } 
+        
+        finally {
+            setCanCyclePriority(true);
+        }
     };
 
     const priorityColours = [

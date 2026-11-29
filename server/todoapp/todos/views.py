@@ -1,3 +1,5 @@
+from tarfile import data_filter
+
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework import status
@@ -31,7 +33,7 @@ class TodoCreateView(APIView):
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
-class TodoDeletePutView(APIView):
+class TodoDeletePatchView(APIView):
     permission_classes = [IsAuthenticated]
 
     def delete(self, request, todo_id):
@@ -41,8 +43,15 @@ class TodoDeletePutView(APIView):
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
-    def put(self, request, todo_id):
-        pass
+    def patch(self, request, todo_id):
+        todo = get_object_or_404(Todo, pk=todo_id, project__user=request.user)
+        serializer = TodoSerializer(todo, data=request.data, partial=True)
+
+        if (serializer.is_valid()):
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class ProjectListCreateView(APIView):
     permission_classes = [IsAuthenticated]
