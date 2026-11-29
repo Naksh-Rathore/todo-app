@@ -31,7 +31,7 @@ class TodoCreateView(APIView):
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
-class TodoDeleteView(APIView):
+class TodoDeletePutView(APIView):
     permission_classes = [IsAuthenticated]
 
     def delete(self, request, todo_id):
@@ -41,7 +41,10 @@ class TodoDeleteView(APIView):
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
-class ProjectListView(APIView):
+    def put(self, request, todo_id):
+        pass
+
+class ProjectListCreateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
