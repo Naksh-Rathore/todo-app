@@ -5,12 +5,15 @@ import { useState } from "react";
 
 export default function Todo({ id, text, priority = 1, isDone = false }) {
     const [isDoneState, setIsDoneState] = useState(isDone);
-    const [priorityState, setPriorityState] = useState(priority);
     const [isRemoving, setIsRemoving] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
 
-    const cyclePriority = () => {
-        setPriorityState(p => (p % priorityColours.length) + 1);
+    const [canCyclePriority, setCanCyclePriority] = useState(true);
+    const [priorityState, setPriorityState] = useState(priority);
+
+    const cyclePriority = async () => {
+        if (canCyclePriority)
+            setPriorityState(p => (p % priorityColours.length) + 1);
     };
 
     const priorityColours = [
