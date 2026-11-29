@@ -46,10 +46,9 @@ export default function Todo({ id, text, priority = 1, isDone = false }) {
 
     return (
         <div className={`${styles.container} ${isRemoving ? styles.removing : ""}`} style={{ background: priorityColours[priorityState - 1] }} onClick={cyclePriority} onAnimationEnd={handleAnimationEnd}>
+            <button className={styles.deleteBtn} onClick={deleteTodo}>🗑️</button>
             <input type="checkbox" name="isDone" checked={isDoneState} onChange={e => setIsDoneState(e.target.checked)} onClick={e => e.stopPropagation()}/>
             {text}
-
-            <button className={styles.deleteBtn} onClick={deleteTodo}>🗑️</button>
         </div>
     );
 }
