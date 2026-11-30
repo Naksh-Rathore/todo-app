@@ -65,7 +65,39 @@
 
 .titleText {
     flex: 1;
-    min-width: 0; /* lets the name's ellipsis work inside flex */
+    min-width: 0;
+    /* lets the name's ellipsis work inside flex */
+}
+
+.addTodoBtn,
+.cancelTodoBtn {
+    background: orange;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    transition: 0.25s ease;
+}
+
+.addTodoBtn[type="button"] {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 1.5rem;
+}
+
+.addTodoBtn:hover,
+.cancelTodoBtn:hover {
+    background-color: hsl(39, 100%, 45%);
+}
+
+.addTodoBtn:disabled {
+    cursor: wait;
+    opacity: 0.7;
 }
 
 .deleteBtn {
@@ -97,4 +129,62 @@
     margin: 4px 0 0;
     font-size: 0.85rem;
     color: #777;
+}
+
+.modalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: hsla(0, 0%, 10%, 0.65);
+    padding: 24px;
+}
+
+.todoModal {
+    width: min(420px, 100%);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.modalTitle {
+    margin: 0;
+    color: hsl(39, 100%, 40%);
+    font-size: 1.5rem;
+}
+
+.todoNameInput,
+.prioritySelect {
+    box-sizing: border-box;
+    width: 100%;
+    border: 2px solid hsl(39, 100%, 50%);
+    border-radius: 5px;
+    padding: 10px 12px;
+    font-size: 1.1rem;
+}
+
+.priorityField {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: hsl(0, 0%, 25%);
+    font-weight: bold;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.todoError {
+    color: hsl(0, 70%, 35%);
+    font-size: 0.9rem;
+    font-weight: bold;
 }

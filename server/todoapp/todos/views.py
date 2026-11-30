@@ -24,7 +24,8 @@ class TodoCreateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
-        project = get_object_or_404(Project, user=request.user)
+        project_id = request.data.get("project")
+        project = get_object_or_404(Project, pk=project_id, user=request.user)
         serializer = TodoSerializer(data=request.data)
 
         serializer.is_valid(raise_exception=True)
